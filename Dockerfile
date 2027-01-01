@@ -1,9 +1,9 @@
 # ---- Build stage ----
 FROM node:20 AS build
 WORKDIR /app
-COPY package*.json ./
+COPY package*.json pnpm-lock.yaml ./
 # use pnpm if your project requires it
-RUN corepack enable && pnpm install
+RUN corepack enable && pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm run build
 
